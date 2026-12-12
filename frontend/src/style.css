@@ -64,7 +64,4 @@ button.secondary:hover:not(:disabled) { border-color: #ffffff66; }
   .hero-image { object-position: 59% center; }
 }
 
-.provider-control { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 12px; }
-.provider-control label { margin: 0; }
-.provider-control select { max-width: 100%; padding: 8px; color: inherit; background: #0a0a0a; border: 1px solid #ffffff49; border-radius: 8px; font: inherit; }
 .provider-note { margin: -3px 0 14px; color: #bcb6b1; font-size: .8rem; }

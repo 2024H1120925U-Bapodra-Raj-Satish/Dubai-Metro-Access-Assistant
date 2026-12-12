@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field, StringConstraints
 
 
 class ChatRequest(BaseModel):
-    provider: Literal["foundry", "gemini"] = "foundry"
+    provider: Literal["gemini"] = "gemini"
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
 
 

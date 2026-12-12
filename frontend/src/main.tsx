@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ask, preview, scenario, type ChatResponse, type Provider } from './chat'
+import { ask, preview, scenario, type ChatResponse } from './chat'
 import { Faq } from './Faq'
 import './style.css'
 
@@ -10,7 +10,6 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [mode, setMode] = useState('')
-  const [provider, setProvider] = useState<Provider>('foundry')
 
   useEffect(() => {
     fetch('/healthz').then(result => result.ok ? result.json() : null)
@@ -24,7 +23,7 @@ function App() {
     setError('')
     setResponse(null)
     try {
-      setResponse(await ask(question.trim(), provider))
+      setResponse(await ask(question.trim()))
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'The assistant is unavailable.')
     } finally {
@@ -61,18 +60,7 @@ function App() {
           <section className="card" aria-labelledby="chat-title">
             <h2 id="chat-title">Ask about your trip</h2>
             <form onSubmit={submit}>
-              <div className="provider-control">
-                <label htmlFor="provider">AI provider</label>
-                <select id="provider" value={provider} disabled={loading} onChange={event => {
-                  setProvider(event.target.value === 'gemini' ? 'gemini' : 'foundry')
-                  setResponse(null)
-                  setError('')
-                }}>
-                  <option value="foundry">Microsoft Foundry</option>
-                  <option value="gemini">Google Gemini</option>
-                </select>
-              </div>
-              {mode === 'mock' && <p className="provider-note">Both selections use local sample guidance in mock mode.</p>}
+              <p className="provider-note">{mode === 'mock' ? 'Local sample guidance' : mode === 'live' ? 'Google Gemini' : 'Google Gemini · Sample preview available'}</p>
               <label htmlFor="question">Your question</label>
               <textarea id="question" rows={4} maxLength={2000} value={question} onChange={event => setQuestion(event.target.value)} placeholder="What would you like to check before leaving?" />
               <div className="actions">

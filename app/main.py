@@ -5,7 +5,6 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 
 from .content import ROOT
-from .foundry import live_answer
 from .gemini import gemini_answer
 from .guidance import lift_status, mock_answer
 from .schemas import ChatRequest, ChatResponse
@@ -32,11 +31,10 @@ def create_app(mode: str) -> FastAPI:
         if mode == "mock":
             return mock_answer(request.question)
         try:
-            answer = gemini_answer if request.provider == "gemini" else live_answer
-            return answer(request.question)
+            return gemini_answer(request.question)
         except Exception as error:
-            logger.warning("%s request failed (%s)", request.provider, type(error).__name__)
-            raise HTTPException(status_code=502, detail=f"{request.provider.title()} is unavailable. Try the other provider or browse the FAQ.") from error
+            logger.warning("Gemini request failed (%s)", type(error).__name__)
+            raise HTTPException(status_code=502, detail="Gemini is unavailable. Browse the FAQ or try again later.") from error
 
     static = ROOT / "static"
     if static.is_dir():

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro assistant · Monthly cost</title>
+<style>
+body{font:18px/1.45 system-ui;background:#09253b;color:white;max-width:850px;margin:5vh auto;padding:1em}h1{line-height:1.1}a,strong,output{color:#67e9c8}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1em}input{display:block;box-sizing:border-box;width:100%;margin-top:.25em;font:inherit;padding:.45em;border-radius:6px;border:0}output{display:block;font-size:1.45em;margin:1em 0}small{color:#c1d9e9}
+</style>
+<strong>TEAM AVENGERS · DUBAI METRO ACCESS ASSISTANT</strong>
+<h1>What would one month cost?</h1>
+<p>Gemini 3.5 Flash-Lite · Standard paid API · USD. Edit the illustrative workload and hosting budget to test another scenario.</p>
+<form id="calc">
+<label>Monthly interactions<input required type="number" min="0" value="10000"></label>
+<label>Handled locally (%)<input required type="number" min="0" max="100" step="any" value="20"></label>
+<label>Input tokens per call<input required type="number" min="0" step="any" value="600"></label>
+<label>Output including thinking per call<input required type="number" min="0" step="any" value="100"></label>
+<label>Input USD per million tokens<input required type="number" min="0" step="any" value="0.30"></label>
+<label>Output USD per million tokens<input required type="number" min="0" step="any" value="2.50"></label>
+<label>Hosting allowance in USD<input required type="number" min="0" step="any" value="10"></label>
+</form>
+<output id="estimate" aria-live="polite"></output>
+<small>Assumes one call per AI interaction. Excludes retries, tax, bandwidth, support and maintenance. Local FAQ and direct lift referrals use zero Gemini tokens. Hosting is a planning allowance. Check <a href="https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite">Gemini rates</a> and the <a href="https://cloud.google.com/products/calculator">Google Cloud calculator</a> before budgeting.</small>
+<script>
+const form=document.querySelector('form'), result=document.querySelector('output')
+function update(){
+ if(!form.checkValidity()){result.textContent='Check the input ranges.';return}
+ const [count,local,input,output,inRate,outRate,host]=Array.from(form.elements,e=>e.valueAsNumber)
+ const calls=Math.round(count*(1-local/100)), unit=(input*inRate+output*outRate)/1e6
+ result.textContent=calls.toLocaleString('en-US')+' calls · $'+(calls*unit).toFixed(2)+' Gemini · $'+(host+calls*unit).toFixed(2)+' total per month · $'+((count-calls)*unit).toFixed(2)+' avoided vs all AI'
+}
+form.oninput=update
+form.onsubmit=e=>e.preventDefault()
+update()
+</script></html>

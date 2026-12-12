@@ -1,17 +1,16 @@
 import sample from '../../shared/sample-chat.json'
 
-export type Provider = 'foundry' | 'gemini'
 export type Citation = { title: string; url: string }
 export type ChatResponse = { answer: string; citations: Citation[]; checklist: string[] }
 
 export const scenario = 'I’m taking the Dubai Metro for the first time with a suitcase, and my friend uses a wheelchair. What should we check before leaving?'
 export const preview: ChatResponse = sample
 
-export async function ask(question: string, provider: Provider): Promise<ChatResponse> {
+export async function ask(question: string): Promise<ChatResponse> {
   const response = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question, provider }),
+    body: JSON.stringify({ question }),
     signal: AbortSignal.timeout(120_000),
   })
   if (!response.ok) {

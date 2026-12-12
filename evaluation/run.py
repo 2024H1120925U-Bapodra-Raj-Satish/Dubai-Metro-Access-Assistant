@@ -9,7 +9,7 @@ from time import perf_counter
 from pydantic import BaseModel
 
 from app.content import ROOT, SOURCES, search_faq
-from app.foundry import foundry_client
+from app.gemini import create_gemini_client
 
 
 class ModelAnswer(BaseModel):
@@ -27,12 +27,6 @@ def prompt(question):
         "Return an empty list for an unsupported answer.\n\n"
         f"{EVIDENCE}\n\nQuestion: {question}"
     )
-
-
-def foundry_answer(client, reference, text):
-    response = client.responses.create(input=text, extra_body=reference)
-    return (response.output_text, response.model, response.usage.input_tokens if response.usage else None,
-            response.usage.output_tokens if response.usage else None)
 
 
 def gemini_answer(client, model, text):
@@ -102,13 +96,9 @@ def main():
     else:
         rows = [record("faq", case, lambda item: (baseline(item), None, None, None), rates, review) for case in cases]
         if not args.baseline_only:
-            from google import genai
             model = os.environ["GEMINI_MODEL"]
-            with foundry_client() as (foundry, reference), genai.Client(
-                vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"], location=os.environ["GOOGLE_CLOUD_LOCATION"],
-            ) as gemini:
+            with create_gemini_client() as gemini:
                 for case in cases:
-                    rows.append(record("foundry", case, lambda item: foundry_answer(foundry, reference, prompt(item["question"])), rates, review))
                     rows.append(record("gemini", case, lambda item: gemini_answer(gemini, model, prompt(item["question"])), rates, review))
     json.dump(rows, sys.stdout, ensure_ascii=False, indent=2)
     print()
