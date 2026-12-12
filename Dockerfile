@@ -24,6 +24,8 @@ COPY app/ app/
 COPY shared/ shared/
 COPY --from=frontend /build/frontend/dist static/
 ENV PYTHONUNBUFFERED=1 METRO_MODE=mock
+RUN mkdir /service/index && chown 10001 /service/index
+ENV METRO_INDEX=/service/index/rta.sqlite
 USER 10001
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -21,7 +21,7 @@
     "url": "https://rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares",
     "section": "Zones and transfers",
     "date_checked": "2026-12-11",
-    "excerpt": "Dubai has seven fare zones. The fare depends on zones travelled and the fare product. Eligible multi-mode transfers must be made within 30 minutes."
+    "excerpt": "Dubai has seven fare zones. The fare depends on zones travelled and the fare product. Eligible multi-mode transfers must be made within 30 minutes. Silver and Gold nol card fares respectively are AED 3 and 6 for one zone, AED 5 and 10 for two adjacent zones, and AED 7.50 and 15 for more than two zones."
   },
   {
     "id": "contact",
@@ -30,5 +30,21 @@
     "section": "Call centre",
     "date_checked": "2026-12-11",
     "excerpt": "Contact RTA at 800 9090 in the UAE for information and assistance."
+  },
+  {
+    "id": "purchase",
+    "title": "RTA Metro guide to buying nol cards",
+    "url": "https://www.rta.ae/wpsv5/links/dubai_metro/Dubai_Metro_Brochure_English.pdf#page=20",
+    "section": "Ticket offices",
+    "date_checked": "2026-12-12",
+    "excerpt": "You can buy or top up a Silver or Gold nol card at a Metro station ticket office."
+  },
+  {
+    "id": "tap",
+    "title": "RTA guide to using nol cards",
+    "url": "https://www.rta.ae/wps/portal/rta/ae/public-transport/About-Nol-Card",
+    "section": "How to use nol card",
+    "date_checked": "2026-12-12",
+    "excerpt": "Before entering the Metro, make sure your nol card has at least AED 7.50. Tap the card on the gate reader at entry and again at exit. Wait for a beep or green light before passing through each gate. The fare is calculated automatically at checkout."
   }
 ]

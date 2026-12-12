@@ -41,7 +41,13 @@ docker run --rm -p 127.0.0.1:8000:8000 --env-file .env -e METRO_MODE=live \
   -e GOOGLE_APPLICATION_CREDENTIALS=/run/adc.json metro-assistant
 ```
 
-The browser sends a question to FastAPI. Live lift questions use local contact guidance. For other live questions Gemini receives the question and curated RTA excerpts. Python filters source IDs, assembles excerpts and citations, flags gaps and creates tasks from two validated Boolean fields. Mock mode uses local matching.
+## RTA document search in live mode
+
+FastAPI downloads the RTA Metro facilities and rules page, nol card guide, fare tables and Metro brochure PDF. It checks at startup and hourly while running. Each source is refreshed after seven days. Failed downloads retain the previous passages and retry on the next check. The Compose volume `rta-index` persists the SQLite index across restarts. Check [index status](http://localhost:8003/api/index) for passage counts and last successful download times in Unix seconds. The keys luggage, tap, fares and access refer to those four documents respectively.
+
+To refresh immediately, run `docker compose exec app python -m app.retrieval`. Use `docker --context default compose` if Docker Desktop is unavailable and you use the system engine.
+
+SQLite FTS5 ranks English keyword matches. Gemini receives the question, up to six web passages, three PDF passages and the curated summaries in `shared/sources.json`. The summaries and FAQ require manual updates. Python resolves the selected passage IDs to official URLs and PDF pages. Citation validation checks IDs, not the accuracy of generated claims. The brochure is historical and download timestamps do not indicate publication dates. Live lift checks use local contact guidance. Mock mode runs without downloads.
 
 ## Modules and ownership
 
