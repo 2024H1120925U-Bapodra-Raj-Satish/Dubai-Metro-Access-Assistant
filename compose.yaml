@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      METRO_MODE: ${METRO_MODE:-mock}
+    ports:
+      - "127.0.0.1:${METRO_PORT:-8003}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/healthz', timeout=2).close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

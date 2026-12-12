@@ -1,0 +1,34 @@
+[
+  {
+    "id": "luggage",
+    "title": "RTA luggage guidance",
+    "url": "https://www.rta.ae/wps/portal/rta/ae/public-transport/metro/about-metro?lang=en",
+    "section": "Luggage requirements",
+    "date_checked": "2026-12-11",
+    "excerpt": "Passengers may carry up to two suitcases: one large (up to 81 × 58 × 30 cm) and one small (up to 55 × 38 × 20 cm). Use the designated luggage area."
+  },
+  {
+    "id": "access",
+    "title": "RTA Dubai Metro accessibility guide",
+    "url": "https://www.rta.ae/wpsv5/links/dubai_metro/Dubai_Metro_Brochure_English.pdf#page=23",
+    "section": "Accessibility and facilities",
+    "date_checked": "2026-12-11",
+    "excerpt": "The Metro guide lists lifts and wheelchair-accessible facilities. This general guidance does not establish the current condition of any particular lift."
+  },
+  {
+    "id": "fares",
+    "title": "RTA nol fares",
+    "url": "https://rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares",
+    "section": "Zones and transfers",
+    "date_checked": "2026-12-11",
+    "excerpt": "Dubai has seven fare zones. The fare depends on zones travelled and the fare product. Eligible multi-mode transfers must be made within 30 minutes."
+  },
+  {
+    "id": "contact",
+    "title": "RTA contact centre",
+    "url": "https://www.rta.ae/wps/portal/rta/ae/home/about-rta/contactus",
+    "section": "Call centre",
+    "date_checked": "2026-12-11",
+    "excerpt": "Contact RTA at 800 9090 in the UAE for information and assistance."
+  }
+]

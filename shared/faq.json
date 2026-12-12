@@ -1,0 +1,44 @@
+[
+  {
+    "question": "How many suitcases can I take, and how large can they be?",
+    "answer": "Passengers may carry up to two suitcases: one large (up to 81 × 58 × 30 cm) and one small (up to 55 × 38 × 20 cm). Use the designated luggage area.",
+    "category": "Luggage",
+    "source_id": "luggage",
+    "url": "https://www.rta.ae/wps/portal/rta/ae/public-transport/metro/about-metro?lang=en"
+  },
+  {
+    "question": "Where do I put my luggage on the Metro?",
+    "answer": "Use the designated luggage area.",
+    "category": "Luggage",
+    "source_id": "luggage",
+    "url": "https://www.rta.ae/wps/portal/rta/ae/public-transport/metro/about-metro?lang=en"
+  },
+  {
+    "question": "Can a wheelchair user use Dubai Metro?",
+    "answer": "RTA lists lifts and wheelchair-accessible facilities. Confirm your step-free route at the stations you plan to use.",
+    "category": "Accessibility",
+    "source_id": "access",
+    "url": "https://www.rta.ae/wpsv5/links/dubai_metro/Dubai_Metro_Brochure_English.pdf#page=23"
+  },
+  {
+    "question": "How can I check if a station lift is working right now?",
+    "answer": "Ask RTA at 800 9090 to confirm the lift and step-free route for your station.",
+    "category": "Accessibility",
+    "source_id": "contact",
+    "url": "https://www.rta.ae/wps/portal/rta/ae/home/about-rta/contactus"
+  },
+  {
+    "question": "How are nol fares calculated?",
+    "answer": "The fare depends on the fare product and zones travelled. Consult the RTA fare table.",
+    "category": "nol fares",
+    "source_id": "fares",
+    "url": "https://rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares"
+  },
+  {
+    "question": "How long do I have to transfer between eligible modes?",
+    "answer": "Make the eligible transfer within 30 minutes.",
+    "category": "nol fares",
+    "source_id": "fares",
+    "url": "https://rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "answer": "Mock response · RTA allows up to two suitcases within its size limits and provides designated luggage areas. RTA lists lifts and wheelchair-accessible facilities. Confirm your exact step-free route and current lift availability with RTA before leaving.",
+  "citations": [
+    {
+      "title": "RTA luggage guidance",
+      "url": "https://www.rta.ae/wps/portal/rta/ae/public-transport/metro/about-metro?lang=en"
+    },
+    {
+      "title": "RTA Dubai Metro accessibility guide",
+      "url": "https://www.rta.ae/wpsv5/links/dubai_metro/Dubai_Metro_Brochure_English.pdf#page=23"
+    },
+    {
+      "title": "RTA contact centre",
+      "url": "https://www.rta.ae/wps/portal/rta/ae/home/about-rta/contactus"
+    }
+  ],
+  "checklist": [
+    "Measure your suitcase against the RTA limits and plan to use the designated luggage area.",
+    "Confirm step-free entrances, exits and transfers with RTA for the stations on your route.",
+    "Ask RTA about lift availability shortly before departure."
+  ]
+}

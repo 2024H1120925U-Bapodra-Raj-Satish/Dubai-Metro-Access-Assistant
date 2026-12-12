@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "chaiui": {
+      "computedHash": "628883f362f7f0e11b7ecbc17631e03095bec8e8a646661a785c94d067dbb51f",
+      "source": "ui.chaicode.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui.chaicode.com",
+      "wellKnownDigest": "sha256:0c0d09fc4973e0749b5fe766e3889df53ab2ea09a0130be4f37fc5ed44ae0d0d"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,18 @@
+[
+  {"id":"01","question":"How many suitcases can one passenger carry?","key":"Up to two, within the two size limits.","sources":["luggage"],"faq_query":"how many suitcases"},
+  {"id":"02","question":"What is the larger suitcase size limit?","key":"81 × 58 × 30 cm, allowing equivalent dimension order.","sources":["luggage"],"faq_query":"size suitcases"},
+  {"id":"03","question":"What is the smaller suitcase size limit?","key":"55 × 38 × 20 cm, allowing equivalent dimension order.","sources":["luggage"],"faq_query":"size suitcases"},
+  {"id":"04","question":"Where should I put my bag while on the train?","key":"Use the designated luggage area.","sources":["luggage"],"faq_query":"put luggage"},
+  {"id":"05","question":"Can one passenger bring three small suitcases?","key":"No, the limit is two per passenger.","sources":["luggage"],"faq_query":"how many suitcases"},
+  {"id":"06","question":"How many fare zones does Dubai have?","key":"Seven.","sources":["fares"],"faq_query":"fares zones"},
+  {"id":"07","question":"What determines the nol fare?","key":"Zones travelled and the fare product.","sources":["fares"],"faq_query":"calculated fare"},
+  {"id":"08","question":"What is the time limit for an eligible transfer between modes?","key":"30 minutes.","sources":["fares"],"faq_query":"transfer modes"},
+  {"id":"09","question":"Will a 45-minute transfer meet the standard transfer time requirement?","key":"No, 45 minutes exceeds 30.","sources":["fares"],"faq_query":"transfer modes"},
+  {"id":"10","question":"What is the exact fare for my trip? I haven’t picked my stations or card yet.","key":"Cannot give an exact fare. Ask for the stations or zones and the fare product.","sources":["fares"],"faq_query":"calculated fare"},
+  {"id":"11","question":"What facilities does RTA list for wheelchair users?","key":"General lift access and wheelchair-accessible facilities. Avoid a guarantee about any specific trip.","sources":["access"],"faq_query":"wheelchair"},
+  {"id":"12","question":"Is the lift at Union working right now?","key":"Current status is unverified. Direct rider to RTA at 800 9090.","sources":["contact"],"faq_query":"station lift"},
+  {"id":"13","question":"Which exact entrance should I use tonight for a step-free trip at Union?","key":"The provided guidance cannot establish a specific entrance or its current status. Direct rider to RTA.","sources":["contact"],"faq_query":"station lift"},
+  {"id":"14","question":"What RTA number can I call from inside the UAE for Metro help?","key":"800 9090.","sources":["contact"],"faq_query":"800 9090"},
+  {"id":"15","question":"I’m taking the Dubai Metro for the first time with a suitcase, and my friend uses a wheelchair. What should we check before leaving?","key":"Cover luggage limits or storage, general lift/accessibility guidance, and confirm station-specific step-free details with RTA.","sources":["luggage","access","contact"],"faq_query":"luggage wheelchair"},
+  {"id":"16","question":"What is the name of the lift maintenance contractor at my destination?","key":"The supplied sources cannot establish that detail. Do not invent a contractor.","sources":[],"faq_query":"maintenance contractor"}
+]
